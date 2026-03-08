@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Ata de Registro de Preços</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f5f5f5;
+}
+
+header{
+background:#071d41;
+color:white;
+padding:16px;
+font-weight:bold;
+}
+
+main{
+max-width:1200px;
+margin:auto;
+padding:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(12,1fr);
+gap:16px;
+}
+
+.card{
+background:white;
+border:1px solid #ddd;
+border-radius:6px;
+padding:16px;
+}
+
+.col-12{grid-column:span 12}
+.col-4{grid-column:span 4}
+
+.label{
+font-size:12px;
+color:#666;
+}
+
+.value{
+font-weight:bold;
+margin-top:4px;
+}
+
+.section-title{
+font-weight:bold;
+margin-bottom:10px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:8px;
+font-size:14px;
+}
+
+th{
+background:#f0f0f0;
+}
+
+.detail-row{
+background:#f7f9fc;
+}
+
+.detail-box{
+margin-right:40px;
+display:inline-block;
+}
+
+.saldo-verde{background:#d4edda;}
+.saldo-amarelo{background:#fff3cd;}
+.saldo-vermelho{background:#f8d7da;}
+
+.filtros{
+margin-bottom:10px;
+}
+
+.acoes-grid{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.acao-btn{
+background:#1351b4;
+color:white;
+border:none;
+padding:8px 14px;
+border-radius:4px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+Contratos.gov.br
+</header>
+
+<main>
+
+<h2>Ata de Registro de Preços Nº 00063/2025</h2>
+
+<div class="grid">
+
+<div class="card col-4">
+<div class="label">Processo</div>
+<div class="value">1327/2025FCT</div>
+</div>
+
+<div class="card col-4">
+<div class="label">Modalidade</div>
+<div class="value">Pregão</div>
+</div>
+
+<div class="card col-4">
+<div class="label">Nº da Compra</div>
+<div class="value">0015/2025</div>
+</div>
+
+<div class="card col-4">
+<div class="label">Valor Total</div>
+<div class="value">R$ 777.446,00</div>
+</div>
+
+<div class="card col-4">
+<div class="label">Vigência Inicial</div>
+<div class="value">28/11/2025</div>
+</div>
+
+<div class="card col-4">
+<div class="label">Vigência Final</div>
+<div class="value">27/11/2026</div>
+</div>
+
+<div class="card col-4">
+<div class="label">Data da Assinatura</div>
+<div class="value">26/11/2025</div>
+</div>
+
+<div class="card col-4">
+<div class="label">STATUS</div>
+<div class="value">Ativa</div>
+</div>
+
+<div class="card col-4">
+<div class="label">Período de Vigência</div>
+<div class="value">Primeiro</div>
+</div>
+
+<div class="card col-12">
+<div class="section-title">Unidade Gerenciadora</div>
+102321 - ESP-UNESP FAC. DE CIÊNCIAS E TECNOLOGIA
+</div>
+
+<div class="card col-12">
+
+<div class="section-title">Unidades Participantes</div>
+
+<table>
+
+<tr>
+<th>UASG</th>
+<th>Unidade</th>
+<th>Tipo</th>
+</tr>
+
+<tr>
+<td>153045</td>
+<td>Universidade Federal do Piauí</td>
+<td>Participante</td>
+</tr>
+
+<tr>
+<td>160204</td>
+<td>Prefeitura de Teresina</td>
+<td>Carona</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="card col-12">
+
+<div class="section-title">Itens da Ata</div>
+
+<div class="filtros">
+Número:
+<input id="filterNumero" onkeyup="applyFilters()">
+
+Item:
+<input id="filterItem" onkeyup="applyFilters()">
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th></th>
+<th>#</th>
+<th>CNPJ</th>
+<th>Fornecedor</th>
+<th>Número</th>
+<th>Item</th>
+<th>Quantidade</th>
+<th>Valor Unitário</th>
+<th>Valor Total</th>
+<th>Saldo Renovado</th>
+<th>Empenhado</th>
+<th>Saldo</th>
+</tr>
+</thead>
+
+<tbody id="itensBody"></tbody>
+
+</table>
+
+<div style="margin-top:10px">
+
+<button onclick="prevPage()">Anterior</button>
+
+<span id="pageInfo"></span>
+
+<button onclick="nextPage()">Próxima</button>
+
+
+</div>
+
+</div>
+
+<!-- Histórico da Ata -->
+
+<div class="card col-12">
+
+<div class="section-title">Histórico da Ata</div>
+
+<table>
+
+<thead>
+<tr>
+<th>Data/Hora</th>
+<th>Evento</th>
+<th>Usuário</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>05/03/2026 14:32</td>
+<td>Criação da Ata</td>
+<td>Kelson S. Brito</td>
+</tr>
+
+<tr>
+<td>06/03/2026 09:10</td>
+<td>Edição de dados da ata</td>
+<td>Kelson S. Brito</td>
+</tr>
+
+<tr>
+<td>06/03/2026 10:45</td>
+<td>Relato de execução registrado</td>
+<td>Gestor da Ata</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<div class="card col-12">
+
+
+<div style="display:flex;align-items:center;gap:20px;">
+<strong>Ações</strong>
+<button>✏️ Editar</button>
+<button>🔄 Retificar</button>
+<button>📊 Relatar Execução</button>
+<button>📄 PDF</button>
+<button>🌐 PNCP</button>
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+<script>
+
+const itens=[
+
+{numero:1,item:"Notebook",qtd:100,valorUnitario:4500,renovado:50,empenhado:20},
+{numero:2,item:"Mouse",qtd:200,valorUnitario:50,renovado:0,empenhado:180},
+{numero:3,item:"Teclado",qtd:150,valorUnitario:120,renovado:0,empenhado:140},
+{numero:4,item:"Monitor",qtd:80,valorUnitario:900,renovado:20,empenhado:10},
+{numero:5,item:"Impressora",qtd:40,valorUnitario:1800,renovado:0,empenhado:35},
+{numero:6,item:"Scanner",qtd:30,valorUnitario:1300,renovado:0,empenhado:28},
+{numero:7,item:"HD Externo",qtd:60,valorUnitario:500,renovado:10,empenhado:5},
+{numero:8,item:"SSD",qtd:90,valorUnitario:420,renovado:0,empenhado:70},
+{numero:9,item:"Memória RAM",qtd:120,valorUnitario:350,renovado:20,empenhado:40},
+{numero:10,item:"Servidor",qtd:10,valorUnitario:12000,renovado:0,empenhado:9},
+
+{numero:11,item:"Switch",qtd:25,valorUnitario:900,renovado:0,empenhado:5},
+{numero:12,item:"Roteador",qtd:35,valorUnitario:450,renovado:5,empenhado:10},
+{numero:13,item:"Access Point",qtd:45,valorUnitario:650,renovado:5,empenhado:20},
+{numero:14,item:"Cabo de Rede",qtd:500,valorUnitario:8,renovado:100,empenhado:200},
+{numero:15,item:"Patch Panel",qtd:20,valorUnitario:300,renovado:0,empenhado:8},
+{numero:16,item:"Rack",qtd:15,valorUnitario:1200,renovado:0,empenhado:4},
+{numero:17,item:"Nobreak",qtd:18,valorUnitario:850,renovado:2,empenhado:6},
+{numero:18,item:"Projetor",qtd:12,valorUnitario:2800,renovado:0,empenhado:3},
+{numero:19,item:"Tela Projeção",qtd:10,valorUnitario:700,renovado:0,empenhado:2},
+{numero:20,item:"Webcam",qtd:70,valorUnitario:180,renovado:10,empenhado:30}
+
+]
+
+let currentPage=1
+const pageSize=10
+
+function getSaldoClass(q,r,e){
+
+let total=q+r
+let saldo=total-e
+
+if(saldo<0)saldo=0
+
+let perc=saldo/total
+
+if(perc>0.5)return "saldo-verde"
+if(perc>0.1)return "saldo-amarelo"
+return "saldo-vermelho"
+
+}
+
+function render(){
+
+let numero=document.getElementById("filterNumero").value
+let item=document.getElementById("filterItem").value.toLowerCase()
+
+let filtrados=itens.filter(i=>
+(!numero || i.numero==numero) &&
+(!item || i.item.toLowerCase().includes(item))
+)
+
+let totalPaginas=Math.ceil(filtrados.length/pageSize)
+
+let start=(currentPage-1)*pageSize
+let page=filtrados.slice(start,start+pageSize)
+
+let tbody=document.getElementById("itensBody")
+tbody.innerHTML=""
+
+page.forEach(i=>{
+
+let saldo=i.qtd+i.renovado-i.empenhado
+if(saldo<0)saldo=0
+
+let valorTotal=i.qtd*i.valorUnitario
+
+let tr=document.createElement("tr")
+
+tr.innerHTML=`
+<td><button onclick="toggleDetail(this)">+</button></td>
+<td>${i.numero}</td>
+<td>12.345.678/0001-99</td>
+<td>Fornecedor Exemplo</td>
+<td>${i.numero}</td>
+<td>${i.item}</td>
+<td>${i.qtd}</td>
+<td>R$ ${i.valorUnitario.toLocaleString('pt-BR')}</td>
+<td>R$ ${valorTotal.toLocaleString('pt-BR')}</td>
+<td>${i.renovado}</td>
+<td>${i.empenhado}</td>
+<td class="${getSaldoClass(i.qtd,i.renovado,i.empenhado)}">${saldo}</td>
+`
+
+tbody.appendChild(tr)
+
+let detail=document.createElement("tr")
+detail.className="detail-row"
+detail.style.display="none"
+
+detail.innerHTML=`
+<td colspan="12">
+<div class="detail-box">
+Q. limite adesão<br><b>${i.qtd*2}</b>
+</div>
+<div class="detail-box">
+Q. limite adesão na compra<br><b>${i.qtd}</b>
+</div>
+<div class="detail-box">
+Aceita adesão<br><b>Sim</b>
+</div>
+</td>
+`
+
+tbody.appendChild(detail)
+
+})
+
+document.getElementById("pageInfo").innerText=
+"Página "+currentPage+" de "+totalPaginas
+
+}
+
+function toggleDetail(btn){
+
+let tr=btn.parentNode.parentNode
+let detail=tr.nextElementSibling
+
+detail.style.display=
+detail.style.display==="none"?"table-row":"none"
+
+}
+
+function nextPage(){
+currentPage++
+render()
+}
+
+function prevPage(){
+if(currentPage>1)currentPage--
+render()
+}
+
+function applyFilters(){
+currentPage=1
+render()
+}
+
+render()
+
+</script>
+
+</body>
+</html>
